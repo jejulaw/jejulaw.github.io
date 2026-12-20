@@ -1,0 +1,39 @@
+# 모든 검색엔진과 AI 검색 로봇의 수집을 허용합니다.
+User-agent: *
+Allow: /
+
+# 네이버
+User-agent: Yeti
+Allow: /
+
+# 구글 / 구글 AI(Gemini)
+User-agent: Googlebot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+# ChatGPT
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+
+# Claude
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+
+# Perplexity / Bing(Copilot) / 다음
+User-agent: PerplexityBot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Daumoa
+Allow: /
+
+Sitemap: https://jejulaw.github.io/sitemap.xml

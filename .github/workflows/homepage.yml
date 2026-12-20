@@ -1,0 +1,58 @@
+# 매일 아침 블로그 최근 글을 읽어 홈페이지에 반영하고 인터넷에 올립니다.
+name: 홈페이지 갱신
+
+on:
+  schedule:
+    - cron: "17 21 * * *" # 한국 시간 매일 오전 6시 17분
+  push:
+    branches: [main]
+  workflow_dispatch: # GitHub 화면에서 직접 실행할 때
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: homepage
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 블로그 최근 글 읽기
+        id: sync
+        continue-on-error: true # 실패해도 기존 목록으로 홈페이지는 올립니다
+        run: node scripts/sync-blog.mjs
+
+      - name: 바뀐 목록 저장
+        if: steps.sync.outcome == 'success'
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "블로그 최근 글 갱신"
+          git push
+
+      - name: 공개할 파일만 모으기
+        run: |
+          mkdir _site
+          cp -r *.html style.css favicon.svg robots.txt sitemap.xml llms.txt images _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: 블로그 읽기 실패 알림
+        if: steps.sync.outcome == 'failure'
+        run: |
+          echo "::error::블로그 글을 읽지 못했습니다. 홈페이지는 이전 목록으로 올라갔습니다."
+          exit 1
