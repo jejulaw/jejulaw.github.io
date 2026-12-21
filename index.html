@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- 방문자 통계(네이버 애널리틱스)만 허용하고 광고용 추적 코드는 막습니다. 지우지 마세요 -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://wcs.pstatic.net https://oapi.map.naver.com https://*.map.naver.net">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>제주법무사 오영국 사무소 | 고소장·개인회생·상속포기·한정승인·상속등기·부동산등기</title>
 <meta name="description" content="제주지방법원 북쪽 제주법무사 오영국 사무소. 검찰수사관 27년 경력의 법무사가 고소장, 개인회생, 상속포기·한정승인, 부동산등기, 상속등기, 지급명령을 직접 상담하고 작성합니다. 064-803-0048">
@@ -560,6 +562,16 @@
 <script>
 // 휴대폰에서는 휴대폰용 네이버지도를 엽니다
 if (/Android|iPhone|iPod/i.test(navigator.userAgent)) document.querySelectorAll('[data-phone]').forEach((a) => { a.href = a.dataset.phone; });
+</script>
+<!-- 방문자 통계: 네이버 애널리틱스 (공개된 홈페이지에서만 셉니다) -->
+<script>
+if (location.hostname === "jejulaw.github.io") {
+  var wcs_add = { wa: "204e910b3ca8060" };
+  var na = document.createElement("script");
+  na.src = "https://wcs.pstatic.net/wcslog.js"; na.async = true;
+  na.onload = function () { if (window.wcs) wcs_do(); };
+  document.body.appendChild(na);
+}
 </script>
 </body>
 </html>

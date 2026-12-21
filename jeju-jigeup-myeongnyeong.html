@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- 방문자 통계(네이버 애널리틱스)만 허용하고 광고용 추적 코드는 막습니다. 지우지 마세요 -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://wcs.pstatic.net https://oapi.map.naver.com https://*.map.naver.net">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>제주 지급명령 신청 | 못 받은 돈 | 제주법무사 오영국</title>
 <meta name="description" content="빌려준 돈, 물품대금을 못 받았을 때 법원에 출석하지 않고 신청하는 지급명령. 절차, 증거, 이의신청 대응을 제주법무사 오영국이 설명합니다. 064-803-0048">
@@ -255,6 +257,16 @@
   const set = (o) => { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); if (!o) setDrop(false); };
   btn.addEventListener('click', () => set(!nav.classList.contains('open')));
   nav.addEventListener('click', (e) => { if (e.target.tagName === 'A') set(false); });
+</script>
+<!-- 방문자 통계: 네이버 애널리틱스 (공개된 홈페이지에서만 셉니다) -->
+<script>
+if (location.hostname === "jejulaw.github.io") {
+  var wcs_add = { wa: "204e910b3ca8060" };
+  var na = document.createElement("script");
+  na.src = "https://wcs.pstatic.net/wcslog.js"; na.async = true;
+  na.onload = function () { if (window.wcs) wcs_do(); };
+  document.body.appendChild(na);
+}
 </script>
 </body>
 </html>
